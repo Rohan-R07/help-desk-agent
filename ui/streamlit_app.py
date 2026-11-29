@@ -2,8 +2,16 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
 from typing import Any
 import streamlit as st
+
+_ROOT_DIR = str(Path(__file__).resolve().parent.parent)
+if _ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ROOT_DIR)
+
+from app.main import handle_query
 
 st.set_page_config(
     page_title="HelpDesk AI",
@@ -63,40 +71,11 @@ st.markdown(
 
 
 def get_helpdesk_response(query: str) -> dict[str, Any]:
-    """Temporary demo handler for previewing the UI before backend integration.
-
-    Replace this function's body with a call to `app.main` once the retriever
-    and agent modules are ready.
-    """
+    """Call the Help-desk agent + Qdrant retriever via `app.main.handle_query`."""
     cleaned = query.strip()
     if not cleaned:
         raise ValueError("Query cannot be empty.")
-
-    # Simulated retry behavior when query is short/ambiguous
-    needs_retry = len(cleaned.split()) < 4
-    return {
-        "answer": (
-            f"**[Demo Mode]** This is a placeholder response for: *\"{cleaned}\"*\n\n"
-            "Once the Qdrant retriever and Help-Desk agent are connected via `app.main`, "
-            "this area will display a grounded answer synthesized from retrieved support notes."
-        ),
-        "sources": [
-            {
-                "title": "Sample Support Note — Account & Access",
-                "snippet": "Placeholder excerpt demonstrating how retrieved Qdrant support documents will appear.",
-                "score": 0.89,
-            },
-            {
-                "title": "Sample Support Note — Troubleshooting",
-                "snippet": "Secondary placeholder excerpt showing relevance score and source metadata.",
-                "score": 0.76,
-            },
-        ],
-        "attempts": 2 if needs_retry else 1,
-        "retried": needs_retry,
-        "grounded": True,
-        "is_demo": True,
-    }
+    return handle_query(cleaned)
 
 
 def init_session_state() -> None:
@@ -113,10 +92,9 @@ def render_sidebar() -> None:
         st.divider()
 
         st.subheader("System Status")
-        st.warning("Demo Mode Active", icon="⚠️")
+        st.success("Agent & Qdrant Retriever Connected", icon="✅")
         st.caption(
-            "Backend integration (`app.main`) is pending. Responses are simulated "
-            "locally to preview the chat and source-inspection workflow."
+            "Connected to `app.agent` and `app.retriever` via `app.main.handle_query`."
         )
 
         st.divider()
@@ -134,13 +112,11 @@ def render_assistant_metadata(meta: dict[str, Any]) -> None:
     sources = meta.get("sources") or []
     doc_count = len(sources)
     retried = meta.get("retried", False)
-    attempts = meta.get("attempts", 1)
+    attempts = meta.get("retrieval_attempts", meta.get("attempts", 0))
     grounded = meta.get("grounded", False)
-    is_demo = meta.get("is_demo", False)
+    error = meta.get("error")
 
     pills = []
-    if is_demo:
-        pills.append('<span class="status-pill pill-demo">Demo Response</span>')
     if grounded:
         pills.append('<span class="status-pill pill-grounded">Grounded</span>')
     else:
@@ -149,12 +125,16 @@ def render_assistant_metadata(meta: dict[str, Any]) -> None:
     pills.append(f'<span class="status-pill pill-neutral">Docs: {doc_count}</span>')
     if retried:
         pills.append(f'<span class="status-pill pill-retry">Retried ({attempts} attempts)</span>')
+    elif attempts > 0:
+        pills.append('<span class="status-pill pill-neutral">1st Pass</span>')
     else:
-        pills.append(f'<span class="status-pill pill-neutral">1st Pass</span>')
+        pills.append('<span class="status-pill pill-demo">No Retrieval</span>')
 
     st.markdown(" ".join(pills), unsafe_allow_html=True)
 
     with st.expander(f"Retrieved Knowledge ({doc_count} sources)", expanded=False):
+        if error:
+            st.caption(f"Retrieval status: {error}")
         if not sources:
             st.caption("No supporting documents were retrieved for this query.")
             return

@@ -1,0 +1,22 @@
+{
+  "static_capabilities": [],
+  "by_capability": {
+    "qdrant.upsert": {
+      "cases": 2,
+      "static_across_cases": false,
+      "signatures": [
+        "(['d1: Free shipping applies to orders above 999 rupees.\\nd2: Orders can be cancelled until they are shipped, from the My Orders page.\\nd3: Returns are accepted within 7 days if the item is unused and in its original box.\\nd4: Delivery takes 3 to 5 working days in metro cities and up to 8 days elsewhere.\\nd5: We accept UPI, cards and cash on delivery up to 5000 rupees.'], [])",
+        "(['d1: Refunds are available within 14 days of purchase on annual plans.\\nd2: To reset your password, use the Forgot password link on the login page. The email arrives in about 5 minutes.\\nd3: Invoices are emailed on the first day of each month and can be downloaded from the Billing page.\\nd4: Support is open Monday to Friday, 9 am to 6 pm IST.\\nd5: The Starter plan allows up to 5 team members.'], [])"
+      ]
+    },
+    "qdrant.search": {
+      "cases": 3,
+      "static_across_cases": false,
+      "signatures": [
+        "(['I ordered by mistake. Can I undo it?'], [('top_k', 5)])",
+        "(['Do you offer a student discount?'], [('top_k', 5)])",
+        "(['offer student discount'], [('top_k', 5)])"
+      ]
+    }
+  }
+}

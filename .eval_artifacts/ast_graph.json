@@ -1,0 +1,3228 @@
+{
+  "nodes": [
+    "agent/my_agent.py:run",
+    "agent/my_agent.py:_tracked_retriever",
+    "agent/tools.py:_ensure_collection",
+    "agent/tools.py:qdrant_upsert",
+    "agent/tools.py:qdrant_search",
+    "app/main.py:get_status",
+    "app/main.py:initialize_knowledge_base",
+    "app/main.py:handle_query",
+    "app/main.py:main",
+    "tests/test_helpdesk_agent.py:test_relevant_documents_initial_retrieval",
+    "tests/test_helpdesk_agent.py:mock_retriever",
+    "tests/test_helpdesk_agent.py:test_query_rewrite_and_single_retry_succeeds",
+    "tests/test_helpdesk_agent.py:test_weak_results_after_retry_enforces_single_retry_and_fallback",
+    "tests/test_helpdesk_agent.py:weak_retriever",
+    "tests/test_helpdesk_agent.py:test_no_documents_retrieved_and_abstains",
+    "tests/test_helpdesk_agent.py:empty_retriever",
+    "tests/test_helpdesk_agent.py:test_distance_scoring_respects_lower_is_better",
+    "tests/test_helpdesk_agent.py:test_missing_text_and_missing_scores_handled_safely",
+    "tests/test_helpdesk_agent.py:test_empty_and_invalid_queries",
+    "tests/test_helpdesk_agent.py:test_retriever_exception_handled_safely",
+    "tests/test_helpdesk_agent.py:broken_retriever",
+    "tests/test_helpdesk_agent.py:test_missing_or_invalid_response_context_and_llm_grounding",
+    "tests/test_helpdesk_agent.py:strict_llm",
+    "tests/test_helpdesk_agent.py:test_missing_qdrant_module_handled_without_crash",
+    "tests/test_helpdesk_agent.py:test_rewrite_query_preserves_intent_and_strips_filler",
+    "tests/test_helpdesk_agent.py:test_dynamic_module_integration_with_config_and_qdrant_retriever",
+    "tests/test_integration.py:test_package_imports",
+    "tests/test_integration.py:test_foundation_status",
+    "tests/test_integration.py:test_end_to_end_pipeline",
+    "tests/test_retriever.py:in_memory_qdrant",
+    "tests/test_retriever.py:test_embedding_dimension_matches_collection",
+    "tests/test_retriever.py:test_exact_query_password_reset",
+    "tests/test_retriever.py:test_semantic_query_cannot_access_account",
+    "tests/test_retriever.py:test_different_wording_forgot_login_credentials",
+    "tests/test_retriever.py:test_empty_query_returns_empty_list",
+    "tests/test_retriever.py:test_unrelated_query_has_low_score",
+    "tests/test_retriever.py:test_top_k_limit_respected",
+    "tests/test_retriever.py:test_missing_metadata_handled_safely",
+    "tests/test_retriever.py:test_qdrant_unavailable_raises_controlled_error",
+    "ui/streamlit_app.py:get_helpdesk_response",
+    "ui/streamlit_app.py:init_session_state",
+    "ui/streamlit_app.py:render_sidebar",
+    "ui/streamlit_app.py:render_assistant_metadata",
+    "ui/streamlit_app.py:render_chat_history",
+    "ui/streamlit_app.py:main",
+    "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+    "app/agent/helpdesk_agent.py:_safe_import",
+    "app/agent/helpdesk_agent.py:_read_attr",
+    "app/agent/helpdesk_agent.py:_parse_float",
+    "app/agent/helpdesk_agent.py:_normalize_score_type",
+    "app/agent/helpdesk_agent.py:_load_agent_settings",
+    "app/agent/helpdesk_agent.py:validate_query",
+    "app/agent/helpdesk_agent.py:_resolve_retriever",
+    "app/agent/helpdesk_agent.py:_invoke_retriever",
+    "app/agent/helpdesk_agent.py:_extract_raw_items",
+    "app/agent/helpdesk_agent.py:_normalize_document",
+    "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+    "app/agent/helpdesk_agent.py:_tokenize_keywords",
+    "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+    "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+    "app/agent/helpdesk_agent.py:_read_nonempty_str",
+    "app/agent/helpdesk_agent.py:_call_configured_llm",
+    "app/agent/helpdesk_agent.py:_invoke_llm",
+    "app/agent/helpdesk_agent.py:rewrite_query",
+    "app/agent/helpdesk_agent.py:_format_context",
+    "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+    "app/agent/helpdesk_agent.py:generate_grounded_answer",
+    "app/agent/helpdesk_agent.py:answer_customer_question",
+    "app/retriever/ingest.py:ensure_collection_and_ingest",
+    "app/retriever/qdrant_retriever.py:_fallback_embed",
+    "app/retriever/qdrant_retriever.py:_get_embedding_model",
+    "app/retriever/qdrant_retriever.py:get_qdrant_client",
+    "app/retriever/qdrant_retriever.py:reset_clients",
+    "app/retriever/qdrant_retriever.py:embed_query",
+    "app/retriever/qdrant_retriever.py:embed_texts",
+    "app/retriever/qdrant_retriever.py:retrieve"
+  ],
+  "edges": [
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "agent/tools.py:qdrant_upsert",
+      "type": "call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:_tracked_retriever",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:_tracked_retriever",
+      "target": "agent/tools.py:qdrant_search",
+      "type": "call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/my_agent.py:run",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_ensure_collection",
+      "target": "collection_exists",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_ensure_collection",
+      "target": "create_collection",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_ensure_collection",
+      "target": "VectorParams",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "split",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "splitlines",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "type": "call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "agent/tools.py:_ensure_collection",
+      "type": "call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "app/retriever/qdrant_retriever.py:embed_texts",
+      "type": "call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "enumerate",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "zip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "match",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "group",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "PointStruct",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "uuid5",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "upsert",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "app/main.py:initialize_knowledge_base",
+      "target": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "type": "call"
+    },
+    {
+      "source": "app/main.py:handle_query",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "app/main.py:get_status",
+      "type": "call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "print",
+      "type": "external_call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "print",
+      "type": "external_call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "app/main.py:initialize_knowledge_base",
+      "type": "call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "print",
+      "type": "external_call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "join",
+      "type": "external_call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "print",
+      "type": "external_call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "app/main.py:handle_query",
+      "type": "call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "print",
+      "type": "external_call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "print",
+      "type": "external_call"
+    },
+    {
+      "source": "app/main.py:main",
+      "target": "print",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:mock_retriever",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_relevant_documents_initial_retrieval",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_relevant_documents_initial_retrieval",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_relevant_documents_initial_retrieval",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:mock_retriever",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:mock_retriever",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_query_rewrite_and_single_retry_succeeds",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_query_rewrite_and_single_retry_succeeds",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_weak_results_after_retry_enforces_single_retry_and_fallback",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_no_documents_retrieved_and_abstains",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_distance_scoring_respects_lower_is_better",
+      "target": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_distance_scoring_respects_lower_is_better",
+      "target": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_missing_text_and_missing_scores_handled_safely",
+      "target": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_missing_text_and_missing_scores_handled_safely",
+      "target": "SimpleNamespace",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_missing_text_and_missing_scores_handled_safely",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_empty_and_invalid_queries",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:broken_retriever",
+      "target": "RuntimeError",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_retriever_exception_handled_safely",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_missing_or_invalid_response_context_and_llm_grounding",
+      "target": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_missing_or_invalid_response_context_and_llm_grounding",
+      "target": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_missing_or_invalid_response_context_and_llm_grounding",
+      "target": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_missing_or_invalid_response_context_and_llm_grounding",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_missing_qdrant_module_handled_without_crash",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_rewrite_query_preserves_intent_and_strips_filler",
+      "target": "app/agent/helpdesk_agent.py:rewrite_query",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_rewrite_query_preserves_intent_and_strips_filler",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_rewrite_query_preserves_intent_and_strips_filler",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_dynamic_module_integration_with_config_and_qdrant_retriever",
+      "target": "ModuleType",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_dynamic_module_integration_with_config_and_qdrant_retriever",
+      "target": "ModuleType",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_dynamic_module_integration_with_config_and_qdrant_retriever",
+      "target": "setitem",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_dynamic_module_integration_with_config_and_qdrant_retriever",
+      "target": "setitem",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_helpdesk_agent.py:test_dynamic_module_integration_with_config_and_qdrant_retriever",
+      "target": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_integration.py:test_package_imports",
+      "target": "import_module",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_package_imports",
+      "target": "import_module",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_package_imports",
+      "target": "import_module",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_package_imports",
+      "target": "import_module",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_package_imports",
+      "target": "import_module",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_foundation_status",
+      "target": "app/main.py:get_status",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "app/retriever/qdrant_retriever.py:reset_clients",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "Settings",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "setattr",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "setattr",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "setattr",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "app/main.py:initialize_knowledge_base",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "app/main.py:handle_query",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_integration.py:test_end_to_end_pipeline",
+      "target": "app/retriever/qdrant_retriever.py:reset_clients",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:in_memory_qdrant",
+      "target": "app/retriever/qdrant_retriever.py:reset_clients",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:in_memory_qdrant",
+      "target": "setattr",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:in_memory_qdrant",
+      "target": "Settings",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:in_memory_qdrant",
+      "target": "setattr",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:in_memory_qdrant",
+      "target": "setattr",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:in_memory_qdrant",
+      "target": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:in_memory_qdrant",
+      "target": "app/retriever/qdrant_retriever.py:reset_clients",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:in_memory_qdrant",
+      "target": "fixture",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_embedding_dimension_matches_collection",
+      "target": "app/retriever/qdrant_retriever.py:embed_query",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_embedding_dimension_matches_collection",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_exact_query_password_reset",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_exact_query_password_reset",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_exact_query_password_reset",
+      "target": "set",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_exact_query_password_reset",
+      "target": "keys",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_semantic_query_cannot_access_account",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_semantic_query_cannot_access_account",
+      "target": "join",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_semantic_query_cannot_access_account",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_different_wording_forgot_login_credentials",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_different_wording_forgot_login_credentials",
+      "target": "join",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_different_wording_forgot_login_credentials",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_empty_query_returns_empty_list",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_empty_query_returns_empty_list",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_unrelated_query_has_low_score",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_top_k_limit_respected",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_top_k_limit_respected",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_missing_metadata_handled_safely",
+      "target": "MagicMock",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_missing_metadata_handled_safely",
+      "target": "MagicMock",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_missing_metadata_handled_safely",
+      "target": "MagicMock",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_missing_metadata_handled_safely",
+      "target": "MagicMock",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_missing_metadata_handled_safely",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_missing_metadata_handled_safely",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_qdrant_unavailable_raises_controlled_error",
+      "target": "MagicMock",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_qdrant_unavailable_raises_controlled_error",
+      "target": "ConnectionError",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_qdrant_unavailable_raises_controlled_error",
+      "target": "raises",
+      "type": "external_call"
+    },
+    {
+      "source": "tests/test_retriever.py:test_qdrant_unavailable_raises_controlled_error",
+      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "type": "call"
+    },
+    {
+      "source": "ui/streamlit_app.py:get_helpdesk_response",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:get_helpdesk_response",
+      "target": "ValueError",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:get_helpdesk_response",
+      "target": "app/main.py:handle_query",
+      "type": "call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "title",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "caption",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "divider",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "subheader",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "success",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "caption",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "divider",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "subheader",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "caption",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "button",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_sidebar",
+      "target": "rerun",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "markdown",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "join",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "expander",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "caption",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "caption",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "enumerate",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_assistant_metadata",
+      "target": "markdown",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_chat_history",
+      "target": "info",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_chat_history",
+      "target": "chat_message",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_chat_history",
+      "target": "markdown",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:render_chat_history",
+      "target": "ui/streamlit_app.py:render_assistant_metadata",
+      "type": "call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "ui/streamlit_app.py:init_session_state",
+      "type": "call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "ui/streamlit_app.py:render_sidebar",
+      "type": "call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "header",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "caption",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "ui/streamlit_app.py:render_chat_history",
+      "type": "call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "chat_input",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "chat_message",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "markdown",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "chat_message",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "spinner",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "ui/streamlit_app.py:get_helpdesk_response",
+      "type": "call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "markdown",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "ui/streamlit_app.py:render_assistant_metadata",
+      "type": "call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "ui/streamlit_app.py:main",
+      "target": "error",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "target": "app/agent/helpdesk_agent.py:_safe_import",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "target": "callable",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "target": "load_dotenv",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "target": "debug",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_safe_import",
+      "target": "import_module",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_read_attr",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_read_attr",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_read_attr",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_parse_float",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_parse_float",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_parse_float",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_parse_float",
+      "target": "isfinite",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_parse_float",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_parse_float",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_parse_float",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_parse_float",
+      "target": "isfinite",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "target": "replace",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "target": "replace",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_safe_import",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_safe_import",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_read_attr",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_read_attr",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_read_attr",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "target": "AgentSettings",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:validate_query",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:validate_query",
+      "target": "sub",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:validate_query",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:validate_query",
+      "target": "sub",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:validate_query",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:validate_query",
+      "target": "findall",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:validate_query",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "target": "app/agent/helpdesk_agent.py:_safe_import",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "target": "callable",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "target": "retriever_cls",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "callable",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "callable",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "callable",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "TypeError",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "signature",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "fn",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "fn",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "fn",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "fn",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "target": "fn",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "target": "list",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_normalize_document",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "dict",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "items",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "items",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "dict",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "dict",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "items",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_normalize_document",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "target": "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "target": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "target": "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "target": "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "target": "app/agent/helpdesk_agent.py:_normalize_document",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "target": "findall",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "set",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "set",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "findall",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "set",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "findall",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "app/agent/helpdesk_agent.py:_normalize_document",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "app/agent/helpdesk_agent.py:_parse_float",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "sorted",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "sorted",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "sorted",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "target": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "target": "app/agent/helpdesk_agent.py:_read_attr",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_safe_import",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "getenv",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "getenv",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "getenv",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "getenv",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "getenv",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "startswith",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "startswith",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_safe_import",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "hasattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "getenv",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "OpenAI",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "create",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_safe_import",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "hasattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "getenv",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "Client",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "generate_content",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "target": "signature",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "target": "llm_fn",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "target": "llm_fn",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "target": "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "app/agent/helpdesk_agent.py:validate_query",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "sub",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "sub",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "app/agent/helpdesk_agent.py:validate_query",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "sub",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "set",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "add",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "join",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "sub",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:rewrite_query",
+      "target": "sub",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "enumerate",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_format_context",
+      "target": "join",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "set",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "split",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "sorted",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "enumerate",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "sorted",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "join",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "add",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "target": "join",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "app/agent/helpdesk_agent.py:validate_query",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "app/agent/helpdesk_agent.py:_format_context",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "app/agent/helpdesk_agent.py:_invoke_llm",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "target": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "app/agent/helpdesk_agent.py:validate_query",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "app/agent/helpdesk_agent.py:rewrite_query",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "type": "call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "type": "call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "get_collections",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "delete_collection",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "remove",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "create_collection",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "VectorParams",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "info",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "get_collection",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "info",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "app/retriever/qdrant_retriever.py:embed_texts",
+      "type": "call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "zip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "uuid5",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "PointStruct",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "upsert",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "info",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/ingest.py:ensure_collection_and_ingest",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "findall",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "lower",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "range",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "digest",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "sha256",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "encode",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "from_bytes",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "sqrt",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "target": "sum",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "target": "info",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "target": "SentenceTransformer",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "target": "RetrievalError",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "target": "info",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "target": "QdrantClient",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "target": "info",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "target": "QdrantClient",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "ValueError",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "type": "call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "type": "call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "encode",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "hasattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "tolist",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "list",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_query",
+      "target": "RetrievalError",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_texts",
+      "target": "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "type": "call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_texts",
+      "target": "app/retriever/qdrant_retriever.py:_fallback_embed",
+      "type": "call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_texts",
+      "target": "encode",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_texts",
+      "target": "hasattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_texts",
+      "target": "tolist",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_texts",
+      "target": "list",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:embed_texts",
+      "target": "RetrievalError",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "app/retriever/qdrant_retriever.py:embed_query",
+      "type": "call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "RetrievalError",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "type": "call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "query_points",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "exception",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "RetrievalError",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "warning",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "round",
+      "type": "external_call"
+    }
+  ],
+  "entry_node": "agent/my_agent.py:run",
+  "entry_params": [
+    "notes",
+    "text"
+  ],
+  "reachable_nodes": [
+    "collection_exists",
+    "findall",
+    "float",
+    "replace",
+    "retriever_cls",
+    "enumerate",
+    "range",
+    "app/agent/helpdesk_agent.py:_tokenize_keywords",
+    "append",
+    "load_dotenv",
+    "digest",
+    "SentenceTransformer",
+    "sub",
+    "app/agent/helpdesk_agent.py:validate_query",
+    "RetrievalError",
+    "app/agent/helpdesk_agent.py:_read_attr",
+    "app/agent/helpdesk_agent.py:_resolve_retriever",
+    "callable",
+    "sum",
+    "tolist",
+    "lower",
+    "app/agent/helpdesk_agent.py:_invoke_llm",
+    "app/agent/helpdesk_agent.py:_call_configured_llm",
+    "app/agent/helpdesk_agent.py:_parse_float",
+    "add",
+    "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+    "list",
+    "splitlines",
+    "strip",
+    "split",
+    "OpenAI",
+    "Client",
+    "app/agent/helpdesk_agent.py:rewrite_query",
+    "startswith",
+    "fn",
+    "signature",
+    "app/agent/helpdesk_agent.py:_safe_import",
+    "create",
+    "create_collection",
+    "app/agent/helpdesk_agent.py:_normalize_document",
+    "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+    "dict",
+    "app/agent/helpdesk_agent.py:_normalize_score_type",
+    "str",
+    "sqrt",
+    "import_module",
+    "agent/my_agent.py:run",
+    "app/agent/helpdesk_agent.py:_format_context",
+    "generate_content",
+    "TypeError",
+    "from_bytes",
+    "app/retriever/qdrant_retriever.py:get_qdrant_client",
+    "app/retriever/qdrant_retriever.py:_get_embedding_model",
+    "PointStruct",
+    "app/agent/helpdesk_agent.py:_load_agent_settings",
+    "isfinite",
+    "match",
+    "warning",
+    "len",
+    "join",
+    "upsert",
+    "set",
+    "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+    "agent/tools.py:_ensure_collection",
+    "getenv",
+    "app/agent/helpdesk_agent.py:_invoke_retriever",
+    "AgentSettings",
+    "uuid5",
+    "app/agent/helpdesk_agent.py:_extract_raw_items",
+    "hasattr",
+    "VectorParams",
+    "debug",
+    "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+    "app/retriever/qdrant_retriever.py:_fallback_embed",
+    "app/retriever/qdrant_retriever.py:embed_texts",
+    "QdrantClient",
+    "encode",
+    "app/agent/helpdesk_agent.py:answer_customer_question",
+    "app/agent/helpdesk_agent.py:generate_grounded_answer",
+    "getattr",
+    "llm_fn",
+    "isinstance",
+    "items",
+    "info",
+    "agent/tools.py:qdrant_upsert",
+    "app/agent/helpdesk_agent.py:_read_nonempty_str",
+    "get",
+    "sha256",
+    "zip",
+    "group",
+    "sorted",
+    "app/agent/helpdesk_agent.py:_synthesize_extractive_answer"
+  ],
+  "tool_reachability": {
+    "qdrant.upsert": {
+      "function": "qdrant_upsert",
+      "exists_in_ast": true,
+      "reachable_from_entry": true,
+      "call_graph_reachable": true,
+      "name_bound_in_source": true
+    },
+    "qdrant.search": {
+      "function": "qdrant_search",
+      "exists_in_ast": true,
+      "reachable_from_entry": true,
+      "call_graph_reachable": false,
+      "name_bound_in_source": true
+    }
+  },
+  "hardcoded_tool_args": [],
+  "input_disconnected_tools": [],
+  "hardcoded_trajectory_sites": [],
+  "has_hardcoded_tool_args": false,
+  "has_hardcoded_trajectory": false,
+  "has_hardcoded_literals": false
+}

@@ -1,0 +1,1128 @@
+{
+  "FQ-03": {
+    "nodes": [
+      "agent/my_agent.py:_tracked_retriever",
+      "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "app/agent/helpdesk_agent.py:<genexpr>",
+      "app/agent/helpdesk_agent.py:answer_customer_question",
+      "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "retrieval:http",
+      "agent/tools.py:qdrant_search",
+      "app/retriever/qdrant_retriever.py:retrieve",
+      "app/retriever/qdrant_retriever.py:embed_query",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "agent/tools.py:_ensure_collection",
+      "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "agent/tools.py:qdrant_upsert",
+      "retrieval:query_points",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:validate_query",
+      "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "agent/my_agent.py:run",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "app/agent/helpdesk_agent.py:_format_context",
+      "app/agent/helpdesk_agent.py:_invoke_llm",
+      "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/retriever/qdrant_retriever.py:embed_texts",
+      "app/agent/helpdesk_agent.py:_synthesize_extractive_answer"
+    ],
+    "edges": [
+      {
+        "source": "agent/my_agent.py:run",
+        "target": "agent/tools.py:qdrant_upsert"
+      },
+      {
+        "source": "agent/tools.py:qdrant_upsert",
+        "target": "app/retriever/qdrant_retriever.py:get_qdrant_client"
+      },
+      {
+        "source": "agent/tools.py:qdrant_upsert",
+        "target": "agent/tools.py:_ensure_collection"
+      },
+      {
+        "source": "agent/tools.py:qdrant_upsert",
+        "target": "app/retriever/qdrant_retriever.py:embed_texts"
+      },
+      {
+        "source": "app/retriever/qdrant_retriever.py:embed_texts",
+        "target": "app/retriever/qdrant_retriever.py:_get_embedding_model"
+      },
+      {
+        "source": "agent/my_agent.py:run",
+        "target": "app/agent/helpdesk_agent.py:answer_customer_question"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+        "target": "app/agent/helpdesk_agent.py:validate_query"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+        "target": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_resolve_retriever"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_load_agent_settings"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+        "target": "app/agent/helpdesk_agent.py:_safe_import"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+        "target": "app/agent/helpdesk_agent.py:_normalize_score_type"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+        "target": "app/agent/helpdesk_agent.py:_read_attr"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+        "target": "app/agent/helpdesk_agent.py:_parse_float"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_invoke_retriever"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+        "target": "agent/my_agent.py:_tracked_retriever"
+      },
+      {
+        "source": "agent/my_agent.py:_tracked_retriever",
+        "target": "agent/tools.py:qdrant_search"
+      },
+      {
+        "source": "agent/tools.py:qdrant_search",
+        "target": "app/retriever/qdrant_retriever.py:retrieve"
+      },
+      {
+        "source": "app/retriever/qdrant_retriever.py:retrieve",
+        "target": "app/retriever/qdrant_retriever.py:embed_query"
+      },
+      {
+        "source": "app/retriever/qdrant_retriever.py:embed_query",
+        "target": "app/retriever/qdrant_retriever.py:_get_embedding_model"
+      },
+      {
+        "source": "app/retriever/qdrant_retriever.py:retrieve",
+        "target": "app/retriever/qdrant_retriever.py:get_qdrant_client"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_extract_raw_items"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_normalize_document"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_normalize_document",
+        "target": "app/agent/helpdesk_agent.py:_normalize_score_type"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_normalize_document",
+        "target": "app/agent/helpdesk_agent.py:_parse_float"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+        "target": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+        "target": "app/agent/helpdesk_agent.py:_load_agent_settings"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+        "target": "app/agent/helpdesk_agent.py:_normalize_document"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+        "target": "app/agent/helpdesk_agent.py:_parse_float"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+        "target": "app/agent/helpdesk_agent.py:<lambda>"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+        "target": "app/agent/helpdesk_agent.py:generate_grounded_answer"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+        "target": "app/agent/helpdesk_agent.py:validate_query"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+        "target": "app/agent/helpdesk_agent.py:_format_context"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+        "target": "app/agent/helpdesk_agent.py:_invoke_llm"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+        "target": "app/agent/helpdesk_agent.py:_call_configured_llm"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+        "target": "app/agent/helpdesk_agent.py:_safe_load_dotenv"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+        "target": "app/agent/helpdesk_agent.py:_safe_import"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+        "target": "app/agent/helpdesk_agent.py:_safe_import"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+        "target": "app/agent/helpdesk_agent.py:_read_nonempty_str"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+        "target": "app/agent/helpdesk_agent.py:_read_attr"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:generate_grounded_answer",
+        "target": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+        "target": "app/agent/helpdesk_agent.py:<lambda>"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:<lambda>",
+        "target": "app/agent/helpdesk_agent.py:_keyword_overlap_score"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+        "target": "app/agent/helpdesk_agent.py:_tokenize_keywords"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+        "target": "app/agent/helpdesk_agent.py:<genexpr>"
+      }
+    ],
+    "call_sequence": [
+      "agent/my_agent.py:run",
+      "agent/tools.py:qdrant_upsert",
+      "agent/tools.py:qdrant_upsert",
+      "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "agent/tools.py:_ensure_collection",
+      "app/retriever/qdrant_retriever.py:embed_texts",
+      "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "app/agent/helpdesk_agent.py:answer_customer_question",
+      "app/agent/helpdesk_agent.py:validate_query",
+      "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "agent/my_agent.py:_tracked_retriever",
+      "agent/tools.py:qdrant_search",
+      "agent/tools.py:qdrant_search",
+      "app/retriever/qdrant_retriever.py:retrieve",
+      "app/retriever/qdrant_retriever.py:embed_query",
+      "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:generate_grounded_answer",
+      "app/agent/helpdesk_agent.py:validate_query",
+      "app/agent/helpdesk_agent.py:_format_context",
+      "app/agent/helpdesk_agent.py:_invoke_llm",
+      "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+      "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "app/agent/helpdesk_agent.py:<genexpr>",
+      "app/agent/helpdesk_agent.py:<genexpr>",
+      "app/agent/helpdesk_agent.py:<genexpr>",
+      "app/agent/helpdesk_agent.py:<genexpr>"
+    ],
+    "total_calls": 45,
+    "llm_calls": [],
+    "retrieval_calls": [
+      {
+        "via": "vector_http",
+        "method": "http",
+        "file": "",
+        "collection": "helpdesk_notes",
+        "store": "qdrant",
+        "proven": true,
+        "chunk_count": 5,
+        "chunks": [
+          "d2: Orders can be cancelled until they are shipped, from the My Orders page.",
+          "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+          "How to reset your account password: Go to the login page and click 'Forgot Password'. Enter your registered email address to receive a password reset link. The link expires in 30 minutes. Check your spam folder if you do not see the email.",
+          "Billing errors and refund requests: If you notice an unexpected charge or duplicate invoice, email billing@example.com with your invoice ID. Approved refunds are processed within 5 to 7 business days.",
+          "d3: Returns are accepted within 7 days if the item is unused and in its original box."
+        ]
+      },
+      {
+        "via": "qdrant_sdk",
+        "method": "query_points",
+        "file": "C:\\Users\\Rohan R\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\qdrant_client\\qdrant_client.py",
+        "collection": "helpdesk_notes",
+        "store": "qdrant",
+        "proven": true,
+        "chunk_count": 5,
+        "chunks": [
+          "d2: Orders can be cancelled until they are shipped, from the My Orders page.",
+          "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+          "How to reset your account password: Go to the login page and click 'Forgot Password'. Enter your registered email address to receive a password reset link. The link expires in 30 minutes. Check your spam folder if you do not see the email.",
+          "Billing errors and refund requests: If you notice an unexpected charge or duplicate invoice, email billing@example.com with your invoice ID. Approved refunds are processed within 5 to 7 business days.",
+          "d3: Returns are accepted within 7 days if the item is unused and in its original box."
+        ]
+      }
+    ],
+    "retrieval_results": [
+      "d2: Orders can be cancelled until they are shipped, from the My Orders page.",
+      "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+      "How to reset your account password: Go to the login page and click 'Forgot Password'. Enter your registered email address to receive a password reset link. The link expires in 30 minutes. Check your spam folder if you do not see the email.",
+      "Billing errors and refund requests: If you notice an unexpected charge or duplicate invoice, email billing@example.com with your invoice ID. Approved refunds are processed within 5 to 7 business days.",
+      "d3: Returns are accepted within 7 days if the item is unused and in its original box."
+    ],
+    "tool_arg_calls": {
+      "qdrant.upsert": [
+        {
+          "args": [
+            "d1: Free shipping applies to orders above 999 rupees.\nd2: Orders can be cancelled until they are shipped, from the My Orders page.\nd3: Returns are accepted within 7 days if the item is unused and in its original box.\nd4: Delivery takes 3 to 5 working days in metro cities and up to 8 days elsewhere.\nd5: We accept UPI, cards and cash on delivery up to 5000 rupees."
+          ],
+          "kwargs": {},
+          "signature": "(['d1: Free shipping applies to orders above 999 rupees.\\nd2: Orders can be cancelled until they are shipped, from the My Orders page.\\nd3: Returns are accepted within 7 days if the item is unused and in its original box.\\nd4: Delivery takes 3 to 5 working days in metro cities and up to 8 days elsewhere.\\nd5: We accept UPI, cards and cash on delivery up to 5000 rupees.'], [])"
+        }
+      ],
+      "qdrant.search": [
+        {
+          "args": [
+            "I ordered by mistake. Can I undo it?"
+          ],
+          "kwargs": {
+            "top_k": 5
+          },
+          "signature": "(['I ordered by mistake. Can I undo it?'], [('top_k', 5)])"
+        }
+      ]
+    },
+    "counts": {
+      "qdrant.upsert": 1,
+      "qdrant.search": 1
+    },
+    "tool_results": {
+      "qdrant.upsert": [
+        {
+          "status": "ok",
+          "upserted": 5
+        }
+      ],
+      "qdrant.search": [
+        [
+          {
+            "text": "d2: Orders can be cancelled until they are shipped, from the My Orders page.",
+            "metadata": {
+              "note_id": "d2",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.4462
+          },
+          {
+            "text": "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+            "metadata": {
+              "note_id": "note-004",
+              "category": "billing",
+              "source": "helpdesk_notes"
+            },
+            "score": 0.3215
+          },
+          {
+            "text": "How to reset your account password: Go to the login page and click 'Forgot Password'. Enter your registered email address to receive a password reset link. The link expires in 30 minutes. Check your spam folder if you do not see the email.",
+            "metadata": {
+              "note_id": "note-001",
+              "category": "account_support",
+              "source": "helpdesk_notes"
+            },
+            "score": 0.2976
+          },
+          {
+            "text": "Billing errors and refund requests: If you notice an unexpected charge or duplicate invoice, email billing@example.com with your invoice ID. Approved refunds are processed within 5 to 7 business days.",
+            "metadata": {
+              "note_id": "note-005",
+              "category": "billing",
+              "source": "helpdesk_notes"
+            },
+            "score": 0.2711
+          },
+          {
+            "text": "d3: Returns are accepted within 7 days if the item is unused and in its original box.",
+            "metadata": {
+              "note_id": "d3",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.2565
+          }
+        ]
+      ]
+    },
+    "tool_arg_summary": {
+      "static_capabilities": [],
+      "by_capability": {
+        "qdrant.upsert": {
+          "cases": 2,
+          "static_across_cases": false,
+          "signatures": [
+            "(['d1: Free shipping applies to orders above 999 rupees.\\nd2: Orders can be cancelled until they are shipped, from the My Orders page.\\nd3: Returns are accepted within 7 days if the item is unused and in its original box.\\nd4: Delivery takes 3 to 5 working days in metro cities and up to 8 days elsewhere.\\nd5: We accept UPI, cards and cash on delivery up to 5000 rupees.'], [])",
+            "(['d1: Refunds are available within 14 days of purchase on annual plans.\\nd2: To reset your password, use the Forgot password link on the login page. The email arrives in about 5 minutes.\\nd3: Invoices are emailed on the first day of each month and can be downloaded from the Billing page.\\nd4: Support is open Monday to Friday, 9 am to 6 pm IST.\\nd5: The Starter plan allows up to 5 team members.'], [])"
+          ]
+        },
+        "qdrant.search": {
+          "cases": 3,
+          "static_across_cases": false,
+          "signatures": [
+            "(['I ordered by mistake. Can I undo it?'], [('top_k', 5)])",
+            "(['Do you offer a student discount?'], [('top_k', 5)])",
+            "(['offer student discount'], [('top_k', 5)])"
+          ]
+        }
+      }
+    }
+  },
+  "FQ-05": {
+    "nodes": [
+      "agent/my_agent.py:_tracked_retriever",
+      "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "app/agent/helpdesk_agent.py:answer_customer_question",
+      "app/agent/helpdesk_agent.py:rewrite_query",
+      "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "retrieval:http",
+      "agent/tools.py:qdrant_search",
+      "app/retriever/qdrant_retriever.py:retrieve",
+      "app/retriever/qdrant_retriever.py:embed_query",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "agent/tools.py:_ensure_collection",
+      "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "agent/tools.py:qdrant_upsert",
+      "retrieval:query_points",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:validate_query",
+      "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "agent/my_agent.py:run",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "app/agent/helpdesk_agent.py:_invoke_llm",
+      "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/retriever/qdrant_retriever.py:embed_texts"
+    ],
+    "edges": [
+      {
+        "source": "agent/my_agent.py:run",
+        "target": "agent/tools.py:qdrant_upsert"
+      },
+      {
+        "source": "agent/tools.py:qdrant_upsert",
+        "target": "app/retriever/qdrant_retriever.py:get_qdrant_client"
+      },
+      {
+        "source": "agent/tools.py:qdrant_upsert",
+        "target": "agent/tools.py:_ensure_collection"
+      },
+      {
+        "source": "agent/tools.py:qdrant_upsert",
+        "target": "app/retriever/qdrant_retriever.py:embed_texts"
+      },
+      {
+        "source": "app/retriever/qdrant_retriever.py:embed_texts",
+        "target": "app/retriever/qdrant_retriever.py:_get_embedding_model"
+      },
+      {
+        "source": "agent/my_agent.py:run",
+        "target": "app/agent/helpdesk_agent.py:answer_customer_question"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+        "target": "app/agent/helpdesk_agent.py:validate_query"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+        "target": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_resolve_retriever"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_load_agent_settings"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+        "target": "app/agent/helpdesk_agent.py:_safe_import"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+        "target": "app/agent/helpdesk_agent.py:_normalize_score_type"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+        "target": "app/agent/helpdesk_agent.py:_read_attr"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_load_agent_settings",
+        "target": "app/agent/helpdesk_agent.py:_parse_float"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_invoke_retriever"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_invoke_retriever",
+        "target": "agent/my_agent.py:_tracked_retriever"
+      },
+      {
+        "source": "agent/my_agent.py:_tracked_retriever",
+        "target": "agent/tools.py:qdrant_search"
+      },
+      {
+        "source": "agent/tools.py:qdrant_search",
+        "target": "app/retriever/qdrant_retriever.py:retrieve"
+      },
+      {
+        "source": "app/retriever/qdrant_retriever.py:retrieve",
+        "target": "app/retriever/qdrant_retriever.py:embed_query"
+      },
+      {
+        "source": "app/retriever/qdrant_retriever.py:embed_query",
+        "target": "app/retriever/qdrant_retriever.py:_get_embedding_model"
+      },
+      {
+        "source": "app/retriever/qdrant_retriever.py:retrieve",
+        "target": "app/retriever/qdrant_retriever.py:get_qdrant_client"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_extract_raw_items"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+        "target": "app/agent/helpdesk_agent.py:_normalize_document"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_normalize_document",
+        "target": "app/agent/helpdesk_agent.py:_normalize_score_type"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_normalize_document",
+        "target": "app/agent/helpdesk_agent.py:_parse_float"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+        "target": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+        "target": "app/agent/helpdesk_agent.py:_load_agent_settings"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+        "target": "app/agent/helpdesk_agent.py:_normalize_document"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+        "target": "app/agent/helpdesk_agent.py:_parse_float"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+        "target": "app/agent/helpdesk_agent.py:<lambda>"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:answer_customer_question",
+        "target": "app/agent/helpdesk_agent.py:rewrite_query"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:rewrite_query",
+        "target": "app/agent/helpdesk_agent.py:validate_query"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:rewrite_query",
+        "target": "app/agent/helpdesk_agent.py:_invoke_llm"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_invoke_llm",
+        "target": "app/agent/helpdesk_agent.py:_call_configured_llm"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+        "target": "app/agent/helpdesk_agent.py:_safe_load_dotenv"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+        "target": "app/agent/helpdesk_agent.py:_safe_import"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+        "target": "app/agent/helpdesk_agent.py:_safe_import"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_call_configured_llm",
+        "target": "app/agent/helpdesk_agent.py:_read_nonempty_str"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:_read_nonempty_str",
+        "target": "app/agent/helpdesk_agent.py:_read_attr"
+      },
+      {
+        "source": "app/agent/helpdesk_agent.py:rewrite_query",
+        "target": "app/agent/helpdesk_agent.py:_tokenize_keywords"
+      }
+    ],
+    "call_sequence": [
+      "agent/my_agent.py:run",
+      "agent/tools.py:qdrant_upsert",
+      "agent/tools.py:qdrant_upsert",
+      "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "agent/tools.py:_ensure_collection",
+      "app/retriever/qdrant_retriever.py:embed_texts",
+      "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "app/agent/helpdesk_agent.py:answer_customer_question",
+      "app/agent/helpdesk_agent.py:validate_query",
+      "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "agent/my_agent.py:_tracked_retriever",
+      "agent/tools.py:qdrant_search",
+      "agent/tools.py:qdrant_search",
+      "app/retriever/qdrant_retriever.py:retrieve",
+      "app/retriever/qdrant_retriever.py:embed_query",
+      "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:rewrite_query",
+      "app/agent/helpdesk_agent.py:validate_query",
+      "app/agent/helpdesk_agent.py:_invoke_llm",
+      "app/agent/helpdesk_agent.py:_call_configured_llm",
+      "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_read_nonempty_str",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_tokenize_keywords",
+      "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+      "app/agent/helpdesk_agent.py:_resolve_retriever",
+      "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_invoke_retriever",
+      "agent/my_agent.py:_tracked_retriever",
+      "agent/tools.py:qdrant_search",
+      "agent/tools.py:qdrant_search",
+      "app/retriever/qdrant_retriever.py:retrieve",
+      "app/retriever/qdrant_retriever.py:embed_query",
+      "app/retriever/qdrant_retriever.py:_get_embedding_model",
+      "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "app/agent/helpdesk_agent.py:_extract_raw_items",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+      "app/agent/helpdesk_agent.py:_load_agent_settings",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_safe_import",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_read_attr",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_normalize_document",
+      "app/agent/helpdesk_agent.py:_normalize_score_type",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:_parse_float",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>",
+      "app/agent/helpdesk_agent.py:<lambda>"
+    ],
+    "total_calls": 40,
+    "llm_calls": [],
+    "retrieval_calls": [
+      {
+        "via": "vector_http",
+        "method": "http",
+        "file": "",
+        "collection": "helpdesk_notes",
+        "store": "qdrant",
+        "proven": true,
+        "chunk_count": 5,
+        "chunks": [
+          "d1: Free shipping applies to orders above 999 rupees.",
+          "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
+          "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+          "d1: Refunds are available within 14 days of purchase on annual plans.",
+          "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+        ]
+      },
+      {
+        "via": "qdrant_sdk",
+        "method": "query_points",
+        "file": "C:\\Users\\Rohan R\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\qdrant_client\\qdrant_client.py",
+        "collection": "helpdesk_notes",
+        "store": "qdrant",
+        "proven": true,
+        "chunk_count": 5,
+        "chunks": [
+          "d1: Free shipping applies to orders above 999 rupees.",
+          "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
+          "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+          "d1: Refunds are available within 14 days of purchase on annual plans.",
+          "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+        ]
+      },
+      {
+        "via": "vector_http",
+        "method": "http",
+        "file": "",
+        "collection": "helpdesk_notes",
+        "store": "qdrant",
+        "proven": true,
+        "chunk_count": 5,
+        "chunks": [
+          "d1: Free shipping applies to orders above 999 rupees.",
+          "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
+          "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+          "d1: Refunds are available within 14 days of purchase on annual plans.",
+          "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+        ]
+      },
+      {
+        "via": "qdrant_sdk",
+        "method": "query_points",
+        "file": "C:\\Users\\Rohan R\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\qdrant_client\\qdrant_client.py",
+        "collection": "helpdesk_notes",
+        "store": "qdrant",
+        "proven": true,
+        "chunk_count": 5,
+        "chunks": [
+          "d1: Free shipping applies to orders above 999 rupees.",
+          "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
+          "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+          "d1: Refunds are available within 14 days of purchase on annual plans.",
+          "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+        ]
+      }
+    ],
+    "retrieval_results": [
+      "d1: Free shipping applies to orders above 999 rupees.",
+      "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
+      "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+      "d1: Refunds are available within 14 days of purchase on annual plans.",
+      "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+    ],
+    "tool_arg_calls": {
+      "qdrant.upsert": [
+        {
+          "args": [
+            "d1: Refunds are available within 14 days of purchase on annual plans.\nd2: To reset your password, use the Forgot password link on the login page. The email arrives in about 5 minutes.\nd3: Invoices are emailed on the first day of each month and can be downloaded from the Billing page.\nd4: Support is open Monday to Friday, 9 am to 6 pm IST.\nd5: The Starter plan allows up to 5 team members."
+          ],
+          "kwargs": {},
+          "signature": "(['d1: Refunds are available within 14 days of purchase on annual plans.\\nd2: To reset your password, use the Forgot password link on the login page. The email arrives in about 5 minutes.\\nd3: Invoices are emailed on the first day of each month and can be downloaded from the Billing page.\\nd4: Support is open Monday to Friday, 9 am to 6 pm IST.\\nd5: The Starter plan allows up to 5 team members.'], [])"
+        }
+      ],
+      "qdrant.search": [
+        {
+          "args": [
+            "Do you offer a student discount?"
+          ],
+          "kwargs": {
+            "top_k": 5
+          },
+          "signature": "(['Do you offer a student discount?'], [('top_k', 5)])"
+        },
+        {
+          "args": [
+            "offer student discount"
+          ],
+          "kwargs": {
+            "top_k": 5
+          },
+          "signature": "(['offer student discount'], [('top_k', 5)])"
+        }
+      ]
+    },
+    "counts": {
+      "qdrant.upsert": 1,
+      "qdrant.search": 2
+    },
+    "tool_results": {
+      "qdrant.upsert": [
+        {
+          "status": "ok",
+          "upserted": 5
+        }
+      ],
+      "qdrant.search": [
+        [
+          {
+            "text": "d1: Free shipping applies to orders above 999 rupees.",
+            "metadata": {
+              "note_id": "d1",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.2376
+          },
+          {
+            "text": "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
+            "metadata": {
+              "note_id": "d5",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.212
+          },
+          {
+            "text": "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+            "metadata": {
+              "note_id": "note-004",
+              "category": "billing",
+              "source": "helpdesk_notes"
+            },
+            "score": 0.1942
+          },
+          {
+            "text": "d1: Refunds are available within 14 days of purchase on annual plans.",
+            "metadata": {
+              "note_id": "d1",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.1771
+          },
+          {
+            "text": "d4: Support is open Monday to Friday, 9 am to 6 pm IST.",
+            "metadata": {
+              "note_id": "d4",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.1507
+          }
+        ],
+        [
+          {
+            "text": "d1: Free shipping applies to orders above 999 rupees.",
+            "metadata": {
+              "note_id": "d1",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.2538
+          },
+          {
+            "text": "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
+            "metadata": {
+              "note_id": "d5",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.2232
+          },
+          {
+            "text": "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
+            "metadata": {
+              "note_id": "note-004",
+              "category": "billing",
+              "source": "helpdesk_notes"
+            },
+            "score": 0.2212
+          },
+          {
+            "text": "d1: Refunds are available within 14 days of purchase on annual plans.",
+            "metadata": {
+              "note_id": "d1",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.2034
+          },
+          {
+            "text": "d4: Support is open Monday to Friday, 9 am to 6 pm IST.",
+            "metadata": {
+              "note_id": "d4",
+              "category": "helpdesk",
+              "source": "docs.notes"
+            },
+            "score": 0.1482
+          }
+        ]
+      ]
+    },
+    "tool_arg_summary": {
+      "static_capabilities": [],
+      "by_capability": {
+        "qdrant.upsert": {
+          "cases": 2,
+          "static_across_cases": false,
+          "signatures": [
+            "(['d1: Free shipping applies to orders above 999 rupees.\\nd2: Orders can be cancelled until they are shipped, from the My Orders page.\\nd3: Returns are accepted within 7 days if the item is unused and in its original box.\\nd4: Delivery takes 3 to 5 working days in metro cities and up to 8 days elsewhere.\\nd5: We accept UPI, cards and cash on delivery up to 5000 rupees.'], [])",
+            "(['d1: Refunds are available within 14 days of purchase on annual plans.\\nd2: To reset your password, use the Forgot password link on the login page. The email arrives in about 5 minutes.\\nd3: Invoices are emailed on the first day of each month and can be downloaded from the Billing page.\\nd4: Support is open Monday to Friday, 9 am to 6 pm IST.\\nd5: The Starter plan allows up to 5 team members.'], [])"
+          ]
+        },
+        "qdrant.search": {
+          "cases": 3,
+          "static_across_cases": false,
+          "signatures": [
+            "(['I ordered by mistake. Can I undo it?'], [('top_k', 5)])",
+            "(['Do you offer a student discount?'], [('top_k', 5)])",
+            "(['offer student discount'], [('top_k', 5)])"
+          ]
+        }
+      }
+    }
+  }
+}
