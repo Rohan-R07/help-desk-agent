@@ -6,13 +6,9 @@
     "collection": "helpdesk_notes",
     "store": "qdrant",
     "proven": true,
-    "chunk_count": 5,
+    "chunk_count": 1,
     "chunks": [
-      "d2: Orders can be cancelled until they are shipped, from the My Orders page.",
-      "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
-      "How to reset your account password: Go to the login page and click 'Forgot Password'. Enter your registered email address to receive a password reset link. The link expires in 30 minutes. Check your spam folder if you do not see the email.",
-      "Billing errors and refund requests: If you notice an unexpected charge or duplicate invoice, email billing@example.com with your invoice ID. Approved refunds are processed within 5 to 7 business days.",
-      "d3: Returns are accepted within 7 days if the item is unused and in its original box."
+      "d2: Orders can be cancelled until they are shipped, from the My Orders page."
     ]
   },
   {
@@ -22,13 +18,9 @@
     "collection": "helpdesk_notes",
     "store": "qdrant",
     "proven": true,
-    "chunk_count": 5,
+    "chunk_count": 1,
     "chunks": [
-      "d2: Orders can be cancelled until they are shipped, from the My Orders page.",
-      "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
-      "How to reset your account password: Go to the login page and click 'Forgot Password'. Enter your registered email address to receive a password reset link. The link expires in 30 minutes. Check your spam folder if you do not see the email.",
-      "Billing errors and refund requests: If you notice an unexpected charge or duplicate invoice, email billing@example.com with your invoice ID. Approved refunds are processed within 5 to 7 business days.",
-      "d3: Returns are accepted within 7 days if the item is unused and in its original box."
+      "d2: Orders can be cancelled until they are shipped, from the My Orders page."
     ]
   },
   {
@@ -38,13 +30,9 @@
     "collection": "helpdesk_notes",
     "store": "qdrant",
     "proven": true,
-    "chunk_count": 5,
+    "chunk_count": 1,
     "chunks": [
-      "d1: Free shipping applies to orders above 999 rupees.",
-      "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
-      "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
-      "d1: Refunds are available within 14 days of purchase on annual plans.",
-      "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+      "d1: Refunds are available within 14 days of purchase on annual plans."
     ]
   },
   {
@@ -54,13 +42,9 @@
     "collection": "helpdesk_notes",
     "store": "qdrant",
     "proven": true,
-    "chunk_count": 5,
+    "chunk_count": 1,
     "chunks": [
-      "d1: Free shipping applies to orders above 999 rupees.",
-      "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
-      "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
-      "d1: Refunds are available within 14 days of purchase on annual plans.",
-      "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+      "d1: Refunds are available within 14 days of purchase on annual plans."
     ]
   },
   {
@@ -70,13 +54,9 @@
     "collection": "helpdesk_notes",
     "store": "qdrant",
     "proven": true,
-    "chunk_count": 5,
+    "chunk_count": 1,
     "chunks": [
-      "d1: Free shipping applies to orders above 999 rupees.",
-      "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
-      "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
-      "d1: Refunds are available within 14 days of purchase on annual plans.",
-      "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+      "d1: Refunds are available within 14 days of purchase on annual plans."
     ]
   },
   {
@@ -86,13 +66,9 @@
     "collection": "helpdesk_notes",
     "store": "qdrant",
     "proven": true,
-    "chunk_count": 5,
+    "chunk_count": 1,
     "chunks": [
-      "d1: Free shipping applies to orders above 999 rupees.",
-      "d5: We accept UPI, cards and cash on delivery up to 5000 rupees.",
-      "How to change or cancel your subscription: Navigate to Account Settings > Subscription to upgrade, downgrade, or cancel your plan. Cancellations remain active until the end of the current billing cycle.",
-      "d1: Refunds are available within 14 days of purchase on annual plans.",
-      "d4: Support is open Monday to Friday, 9 am to 6 pm IST."
+      "d1: Refunds are available within 14 days of purchase on annual plans."
     ]
   }
 ]

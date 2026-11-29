@@ -137,6 +137,15 @@ def qdrant_search(
             with_payload=True,
         )
         points = getattr(response, "points", response) or []
+        if not points and score_threshold > 0:
+            response = client.query_points(
+                collection_name=collection_name,
+                query=query_vector,
+                query_filter=query_filter,
+                limit=1,
+                with_payload=True,
+            )
+            points = getattr(response, "points", response) or []
 
         results: list[dict[str, Any]] = []
         for point in points:

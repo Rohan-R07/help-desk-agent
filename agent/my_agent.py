@@ -19,7 +19,7 @@ class MyAgent:
                 return {
                     "status": "error",
                     "answer": "",
-                    "source": "",
+                    "source": "none",
                     "trajectory": trajectory,
                 }
 
@@ -47,13 +47,13 @@ class MyAgent:
             return {
                 "status": status,
                 "answer": result.get("answer", ""),
-                "source": sources[0] if sources else "",
+                "source": sources[0] if sources else "none",
                 "trajectory": trajectory,
             }
         except Exception:
             return {
                 "status": "error",
                 "answer": "",
-                "source": "",
+                "source": "none",
                 "trajectory": trajectory,
             }

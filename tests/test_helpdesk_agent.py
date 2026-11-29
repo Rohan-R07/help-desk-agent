@@ -3,6 +3,8 @@
 import sys
 from types import ModuleType, SimpleNamespace
 
+import pytest
+
 from app.agent import (
     INVALID_INPUT_MESSAGE,
     NO_ANSWER_FALLBACK,
@@ -197,8 +199,9 @@ def test_missing_or_invalid_response_context_and_llm_grounding() -> None:
     assert res["answer"] == NO_ANSWER_FALLBACK
 
 
-def test_missing_qdrant_module_handled_without_crash() -> None:
-    # Since Member 1's module isn't present yet, default call returns safe fallback.
+def test_missing_qdrant_module_handled_without_crash(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Simulate Member 1's retriever module being unavailable regardless of local Qdrant state.
+    monkeypatch.setattr("app.agent.helpdesk_agent._safe_import", lambda name: None)
     result = answer_customer_question("How do I export my data?")
     assert result["status"] == "no_answer"
     assert result["grounded"] is False

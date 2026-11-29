@@ -3,6 +3,7 @@
     "agent/my_agent.py:run",
     "agent/my_agent.py:_tracked_retriever",
     "agent/tools.py:_ensure_collection",
+    "agent/tools.py:_split_notes",
     "agent/tools.py:qdrant_upsert",
     "agent/tools.py:qdrant_search",
     "app/main.py:get_status",
@@ -179,6 +180,71 @@
       "type": "external_call"
     },
     {
+      "source": "agent/tools.py:_ensure_collection",
+      "target": "create_payload_index",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "search",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "split",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "split",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "splitlines",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:_split_notes",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
       "source": "agent/tools.py:qdrant_upsert",
       "target": "isinstance",
       "type": "external_call"
@@ -190,38 +256,8 @@
     },
     {
       "source": "agent/tools.py:qdrant_upsert",
-      "target": "strip",
-      "type": "external_call"
-    },
-    {
-      "source": "agent/tools.py:qdrant_upsert",
-      "target": "split",
-      "type": "external_call"
-    },
-    {
-      "source": "agent/tools.py:qdrant_upsert",
-      "target": "strip",
-      "type": "external_call"
-    },
-    {
-      "source": "agent/tools.py:qdrant_upsert",
-      "target": "len",
-      "type": "external_call"
-    },
-    {
-      "source": "agent/tools.py:qdrant_upsert",
-      "target": "strip",
-      "type": "external_call"
-    },
-    {
-      "source": "agent/tools.py:qdrant_upsert",
-      "target": "splitlines",
-      "type": "external_call"
-    },
-    {
-      "source": "agent/tools.py:qdrant_upsert",
-      "target": "strip",
-      "type": "external_call"
+      "target": "agent/tools.py:_split_notes",
+      "type": "call"
     },
     {
       "source": "agent/tools.py:qdrant_upsert",
@@ -232,6 +268,11 @@
       "source": "agent/tools.py:qdrant_upsert",
       "target": "agent/tools.py:_ensure_collection",
       "type": "call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_upsert",
+      "target": "uuid4",
+      "type": "external_call"
     },
     {
       "source": "agent/tools.py:qdrant_upsert",
@@ -310,7 +351,7 @@
     },
     {
       "source": "agent/tools.py:qdrant_search",
-      "target": "app/retriever/qdrant_retriever.py:retrieve",
+      "target": "app/retriever/qdrant_retriever.py:embed_query",
       "type": "call"
     },
     {
@@ -320,7 +361,127 @@
     },
     {
       "source": "agent/tools.py:qdrant_search",
-      "target": "warning",
+      "target": "len",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "app/retriever/qdrant_retriever.py:get_qdrant_client",
+      "type": "call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "Filter",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "FieldCondition",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "MatchValue",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "query_points",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "query_points",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "isinstance",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "strip",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "str",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "get",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "float",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "getattr",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "append",
+      "type": "external_call"
+    },
+    {
+      "source": "agent/tools.py:qdrant_search",
+      "target": "round",
       "type": "external_call"
     },
     {
@@ -3110,98 +3271,102 @@
     "text"
   ],
   "reachable_nodes": [
-    "collection_exists",
-    "findall",
-    "float",
-    "replace",
-    "retriever_cls",
     "enumerate",
-    "range",
-    "app/agent/helpdesk_agent.py:_tokenize_keywords",
-    "append",
-    "load_dotenv",
-    "digest",
-    "SentenceTransformer",
-    "sub",
-    "app/agent/helpdesk_agent.py:validate_query",
-    "RetrievalError",
-    "app/agent/helpdesk_agent.py:_read_attr",
-    "app/agent/helpdesk_agent.py:_resolve_retriever",
-    "callable",
-    "sum",
-    "tolist",
-    "lower",
-    "app/agent/helpdesk_agent.py:_invoke_llm",
-    "app/agent/helpdesk_agent.py:_call_configured_llm",
-    "app/agent/helpdesk_agent.py:_parse_float",
-    "add",
-    "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
-    "list",
-    "splitlines",
-    "strip",
-    "split",
-    "OpenAI",
-    "Client",
-    "app/agent/helpdesk_agent.py:rewrite_query",
-    "startswith",
-    "fn",
-    "signature",
-    "app/agent/helpdesk_agent.py:_safe_import",
-    "create",
-    "create_collection",
-    "app/agent/helpdesk_agent.py:_normalize_document",
-    "app/agent/helpdesk_agent.py:_keyword_overlap_score",
-    "dict",
-    "app/agent/helpdesk_agent.py:_normalize_score_type",
     "str",
-    "sqrt",
-    "import_module",
+    "app/retriever/qdrant_retriever.py:get_qdrant_client",
+    "sub",
+    "range",
+    "uuid5",
+    "app/agent/helpdesk_agent.py:_tokenize_keywords",
+    "app/agent/helpdesk_agent.py:answer_customer_question",
+    "join",
+    "startswith",
+    "isinstance",
+    "app/agent/helpdesk_agent.py:_invoke_llm",
+    "add",
     "agent/my_agent.py:run",
-    "app/agent/helpdesk_agent.py:_format_context",
+    "list",
+    "items",
+    "getattr",
+    "sqrt",
+    "app/agent/helpdesk_agent.py:_normalize_document",
+    "app/agent/helpdesk_agent.py:_read_attr",
+    "float",
+    "app/agent/helpdesk_agent.py:_call_configured_llm",
+    "sha256",
+    "hasattr",
+    "splitlines",
+    "create",
+    "import_module",
+    "app/agent/helpdesk_agent.py:_resolve_retriever",
     "generate_content",
     "TypeError",
-    "from_bytes",
-    "app/retriever/qdrant_retriever.py:get_qdrant_client",
-    "app/retriever/qdrant_retriever.py:_get_embedding_model",
-    "PointStruct",
-    "app/agent/helpdesk_agent.py:_load_agent_settings",
-    "isfinite",
-    "match",
-    "warning",
-    "len",
-    "join",
-    "upsert",
-    "set",
-    "app/agent/helpdesk_agent.py:_safe_load_dotenv",
-    "agent/tools.py:_ensure_collection",
-    "getenv",
-    "app/agent/helpdesk_agent.py:_invoke_retriever",
-    "AgentSettings",
-    "uuid5",
-    "app/agent/helpdesk_agent.py:_extract_raw_items",
-    "hasattr",
-    "VectorParams",
-    "debug",
-    "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
-    "app/retriever/qdrant_retriever.py:_fallback_embed",
-    "app/retriever/qdrant_retriever.py:embed_texts",
-    "QdrantClient",
-    "encode",
-    "app/agent/helpdesk_agent.py:answer_customer_question",
-    "app/agent/helpdesk_agent.py:generate_grounded_answer",
-    "getattr",
-    "llm_fn",
-    "isinstance",
-    "items",
-    "info",
-    "agent/tools.py:qdrant_upsert",
-    "app/agent/helpdesk_agent.py:_read_nonempty_str",
     "get",
-    "sha256",
-    "zip",
+    "from_bytes",
+    "app/agent/helpdesk_agent.py:validate_query",
+    "QdrantClient",
+    "lower",
+    "debug",
+    "agent/tools.py:_split_notes",
     "group",
+    "app/agent/helpdesk_agent.py:rewrite_query",
+    "set",
+    "app/retriever/qdrant_retriever.py:_fallback_embed",
+    "app/agent/helpdesk_agent.py:_normalize_score_type",
+    "split",
+    "RetrievalError",
+    "dict",
+    "match",
+    "app/retriever/qdrant_retriever.py:_get_embedding_model",
+    "callable",
+    "retriever_cls",
+    "app/agent/helpdesk_agent.py:_safe_import",
     "sorted",
-    "app/agent/helpdesk_agent.py:_synthesize_extractive_answer"
+    "app/agent/helpdesk_agent.py:_safe_load_dotenv",
+    "fn",
+    "app/agent/helpdesk_agent.py:_format_context",
+    "create_payload_index",
+    "strip",
+    "search",
+    "getenv",
+    "Client",
+    "agent/tools.py:_ensure_collection",
+    "collection_exists",
+    "VectorParams",
+    "tolist",
+    "app/agent/helpdesk_agent.py:_read_nonempty_str",
+    "AgentSettings",
+    "load_dotenv",
+    "isfinite",
+    "append",
+    "upsert",
+    "SentenceTransformer",
+    "len",
+    "PointStruct",
+    "digest",
+    "info",
+    "app/agent/helpdesk_agent.py:retrieve_helpdesk_notes",
+    "warning",
+    "app/agent/helpdesk_agent.py:_load_agent_settings",
+    "llm_fn",
+    "uuid4",
+    "encode",
+    "findall",
+    "app/agent/helpdesk_agent.py:_keyword_overlap_score",
+    "app/agent/helpdesk_agent.py:evaluate_retrieval_quality",
+    "app/agent/helpdesk_agent.py:_invoke_retriever",
+    "OpenAI",
+    "create_collection",
+    "agent/tools.py:qdrant_upsert",
+    "app/retriever/qdrant_retriever.py:embed_texts",
+    "zip",
+    "app/agent/helpdesk_agent.py:_extract_raw_items",
+    "app/agent/helpdesk_agent.py:_synthesize_extractive_answer",
+    "signature",
+    "app/agent/helpdesk_agent.py:_parse_float",
+    "sum",
+    "app/agent/helpdesk_agent.py:generate_grounded_answer",
+    "replace"
   ],
   "tool_reachability": {
     "qdrant.upsert": {
