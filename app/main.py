@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 from typing import Any
 
-from app.agent import answer_query
+from app.agent import answer_customer_question
 from app.config import settings
 from app.retriever import ensure_collection_and_ingest
 
@@ -26,7 +26,7 @@ def initialize_knowledge_base(force_recreate: bool = False) -> int:
 
 def handle_query(query: str, top_k: int = 5) -> dict[str, Any]:
     """Run one customer query through the integrated retriever + agent pipeline."""
-    return answer_query(query, top_k=top_k)
+    return answer_customer_question(query, top_k=top_k)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -52,12 +52,10 @@ def main(argv: list[str] | None = None) -> None:
     for q in queries:
         print(f"\nQuery: {q}")
         response = handle_query(q)
+        print(f"Status: {response['status']} | Retried: {response['retried']}")
+        if response["rewritten_query"]:
+            print(f"Rewritten Query: {response['rewritten_query']!r}")
         print(f"Answer: {response['answer']}")
-        print(
-            f"Retried: {response['was_retried']} | "
-            f"Final Query: {response['final_query']!r} | "
-            f"Confidence: {response['confidence']:.4f}"
-        )
 
 
 if __name__ == "__main__":

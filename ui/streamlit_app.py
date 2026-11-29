@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from app.agent import answer_query
+from app.agent import answer_customer_question
 from app.retriever import RetrievalError, ensure_collection_and_ingest
 
 st.set_page_config(page_title="Help-Desk Agent", page_icon="💬", layout="centered")
@@ -23,22 +23,24 @@ except RetrievalError as exc:
 
 user_query = st.text_input("Ask a support question", placeholder="e.g., How do I reset my password?")
 if st.button("Submit", disabled=not user_query):
-    try:
-        response = answer_query(user_query)
-        st.subheader("Answer")
-        st.write(response["answer"])
+    response = answer_customer_question(user_query)
+    st.subheader("Answer")
+    st.write(response["answer"])
 
-        if response["was_retried"]:
-            st.info(
-                f"Initial search was weak ({response['weak_reason']}). "
-                f"Retried with refined query: `{response['final_query']}`"
-            )
+    if response["retried"]:
+        st.info(
+            f"Initial search was weak. Retried with refined query: "
+            f"`{response['rewritten_query']}`"
+        )
 
-        with st.expander(f"Retrieved Notes ({len(response['results'])})"):
-            for idx, doc in enumerate(response["results"], start=1):
+    sources = response.get("sources", [])
+    if sources:
+        with st.expander(f"Retrieved Notes ({len(sources)})"):
+            for idx, doc in enumerate(sources, start=1):
+                meta = doc.get("metadata", {})
+                score = doc.get("score")
+                score_str = f"{score:.4f}" if isinstance(score, (int, float)) else "n/a"
                 st.markdown(
-                    f"**{idx}. [{doc['metadata'].get('category', 'general')}]** "
-                    f"(score: `{doc['score']:.4f}`)\n\n{doc['text']}"
+                    f"**{idx}. [{meta.get('category', 'general')}]** "
+                    f"(score: `{score_str}`)\n\n{doc['text']}"
                 )
-    except RetrievalError as exc:
-        st.error(f"Retrieval error: {exc}")

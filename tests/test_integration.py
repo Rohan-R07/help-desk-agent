@@ -43,6 +43,8 @@ def test_end_to_end_pipeline(monkeypatch: pytest.MonkeyPatch) -> None:
     assert ingested > 0
 
     response = handle_query("I cannot reset my account password. What should I do?")
+    assert response["status"] == "answered"
+    assert response["grounded"] is True
     assert "password" in response["answer"].lower()
-    assert response["results"]
+    assert response["sources"]
     reset_clients()
