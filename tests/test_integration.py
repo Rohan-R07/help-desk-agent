@@ -1,6 +1,11 @@
-"""Basic integration tests verifying the project foundation."""
+"""Integration tests verifying the Help-desk Agent foundation and end-to-end flow."""
 
 import importlib
+
+import pytest
+
+from app import config
+from app.retriever import reset_clients
 
 
 def test_package_imports() -> None:
@@ -19,3 +24,25 @@ def test_foundation_status() -> None:
     status = get_status()
     assert status["status"] == "foundation_ready"
     assert "qdrant_collection" in status
+
+
+def test_end_to_end_pipeline(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verify Member 3's main.py integrates Member 1's retriever and Member 2's agent."""
+    reset_clients()
+    in_mem_settings = config.Settings(qdrant_url=":memory:", qdrant_collection="helpdesk_notes")
+    monkeypatch.setattr(config, "settings", in_mem_settings)
+    import app.retriever.ingest as ingest_mod
+    import app.retriever.qdrant_retriever as ret_mod
+
+    monkeypatch.setattr(ingest_mod, "settings", in_mem_settings)
+    monkeypatch.setattr(ret_mod, "settings", in_mem_settings)
+
+    from app.main import handle_query, initialize_knowledge_base
+
+    ingested = initialize_knowledge_base(force_recreate=True)
+    assert ingested > 0
+
+    response = handle_query("I cannot reset my account password. What should I do?")
+    assert "password" in response["answer"].lower()
+    assert response["results"]
+    reset_clients()
